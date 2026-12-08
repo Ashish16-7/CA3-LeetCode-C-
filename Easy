@@ -57,3 +57,107 @@ char** fizzBuzz(int n, int* returnSize) {
 
     return result;
 } 
+
+1672_Richest_Customer_Wealth.c
+int maximumWealth(int** accounts, int accountsSize, int* accountsColSize) {
+
+    int maxWealth = 0;
+
+    for (int i = 0; i < accountsSize; i++) {
+
+        int sum = 0;
+
+        for (int j = 0; j < accountsColSize[i]; j++) {
+
+            sum = sum + accounts[i][j];
+        }
+
+        if (sum > maxWealth) {
+            maxWealth = sum;
+        }
+    }
+
+    return maxWealth;
+}  
+
+1365_Numbers_Smaller_Than_Current.c
+int* smallerNumbersThanCurrent(int* nums, int numsSize, int* returnSize) {
+
+    int *result = (int*)malloc(numsSize * sizeof(int));
+
+    *returnSize = numsSize;
+
+    for (int i = 0; i < numsSize; i++) {
+
+        int count = 0;
+
+        for (int j = 0; j < numsSize; j++) {
+
+            if (nums[j] < nums[i]) {
+                count++;
+            }
+        }
+
+        result[i] = count;
+    }
+
+    return result;
+}  
+
+1295_Even_Number_of_Digits.c
+int findNumbers(int* nums, int numsSize) {
+
+    int count = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+
+        int digits = 0;
+        int num = nums[i];
+
+        while (num > 0) {
+            digits++;
+            num = num / 10;
+        }
+
+        if (digits % 2 == 0) {
+            count++;
+        }
+    }
+
+    return count;
+}   
+
+1929_Concatenation_of_Array.c
+int* getConcatenation(int* nums, int numsSize, int* returnSize) {
+
+    int *ans = (int*)malloc(2 * numsSize * sizeof(int));
+
+    *returnSize = 2 * numsSize;
+
+    for (int i = 0; i < numsSize; i++) {
+
+        ans[i] = nums[i];
+
+        ans[i + numsSize] = nums[i];
+    }
+
+    return ans;
+}
+
+1512_Number_of_Good_Pairs.c
+int numIdenticalPairs(int* nums, int numsSize) {
+
+    int count = 0;
+
+    for (int i = 0; i < numsSize; i++) {
+
+        for (int j = i + 1; j < numsSize; j++) {
+
+            if (nums[i] == nums[j]) {
+                count++;
+            }
+        }
+    }
+
+    return count;
+}
