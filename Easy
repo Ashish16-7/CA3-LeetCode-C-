@@ -17,3 +17,43 @@ int* runningSum(int* nums, int numsSize, int* returnSize) {
  return res;
 }
 
+2469_Convert_the_Temperature.c
+double* convertTemperature(double celsius, int* returnSize) {
+
+    double* result = (double*)malloc(2 * sizeof(double));
+
+    result[0] = celsius + 273.15; 
+    result[1] = celsius * 1.80 + 32.00;
+
+    *returnSize = 2;
+
+    return result;
+}
+
+412_Fizz_Buzz.c
+char** fizzBuzz(int n, int* returnSize) {
+
+    char **result = malloc(n * sizeof(char *));
+
+    *returnSize = n;
+
+    for (int i = 1; i <= n; i++) {
+
+        result[i - 1] = malloc(9 * sizeof(char));
+
+        if (i % 3 == 0 && i % 5 == 0) {
+            strcpy(result[i - 1], "FizzBuzz");
+        }
+        else if (i % 3 == 0) {
+            strcpy(result[i - 1], "Fizz");
+        }
+        else if (i % 5 == 0) {
+            strcpy(result[i - 1], "Buzz");
+        }
+        else {
+            sprintf(result[i - 1], "%d", i);
+        }
+    }
+
+    return result;
+} 
